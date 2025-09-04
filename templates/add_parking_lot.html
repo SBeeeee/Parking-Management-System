@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <title>Add Parking Lot | ParkSmart Admin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+        }
+
+        .navbar-custom {
+            background: rgba(0, 0, 0, 0.2) !important;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: white !important;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand:hover {
+            color: #28a745 !important;
+            transform: translateX(-3px);
+        }
+
+        .navbar-text {
+            color: rgba(255, 255, 255, 0.9) !important;
+            font-weight: 500;
+        }
+
+        .page-header {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            margin-bottom: 10px;
+        }
+
+        .page-subtitle {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1.1rem;
+        }
+
+        .form-container {
+            max-width: 800px;
+            margin: auto;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 40px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .form-container:hover {
+            transform: translateY(-5px);
+        }
+
+        .form-section {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-label {
+            color: white !important;
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .required::after {
+            content: " *";
+            color: #ff6b6b;
+            font-weight: 700;
+        }
+
+        .form-control {
+            background: rgba(255, 255, 255, 0.9) !important;
+            color: #212529 !important;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            padding: 12px 16px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .form-control:focus {
+            background: rgba(255, 255, 255, 0.95) !important;
+            border-color: #28a745;
+            box-shadow: 0 0 0 0.2rem rgba(40, 167, 69, 0.25);
+            transform: translateY(-2px);
+        }
+
+        .form-control::placeholder {
+            color: #6c757d;
+            opacity: 0.8;
+        }
+
+        .input-group-text {
+            background: rgba(40, 167, 69, 0.8);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            font-weight: 600;
+        }
+
+        .btn-custom-success {
+            background: #28a745;
+            border: none;
+            padding: 15px 30px;
+            font-weight: 700;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            color: white;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-custom-success:hover {
+            background: #218838;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(40, 167, 69, 0.4);
+            color: white;
+        }
+
+        .btn-custom-secondary {
+            background: transparent;
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            padding: 15px 30px;
+            font-weight: 700;
+            border-radius: 8px;
+            color: white;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            text-decoration: none;
+        }
+
+        .btn-custom-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: white;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 255, 255, 0.2);
+            text-decoration: none;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.8s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-steps {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .step {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .step-number {
+            background: #28a745;
+            color: white;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.8rem;
+        }
+
+        .step-text {
+            color: white;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .field-help {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-top: 5px;
+            font-style: italic;
+        }
+
+        .preview-card {
+            background: rgba(40, 167, 69, 0.1);
+            border: 1px solid rgba(40, 167, 69, 0.3);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .preview-title {
+            color: #28a745;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .preview-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .preview-item:last-child {
+            border-bottom: none;
+        }
+
+        .preview-label {
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 500;
+        }
+
+        .preview-value {
+            color: white;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .form-container {
+                padding: 25px;
+                margin: 15px;
+            }
+
+            .page-title {
+                font-size: 2rem;
+            }
+
+            .form-steps {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .btn-custom-success,
+            .btn-custom-secondary {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+        }
+
+        .validation-feedback {
+            color: #ff6b6b;
+            font-size: 0.85rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .is-invalid {
+            border-color: #ff6b6b !important;
+            box-shadow: 0 0 0 0.2rem rgba(255, 107, 107, 0.25) !important;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/dashboard/admin">
+                <i class="fas fa-cogs me-2"></i>ParkSmart Admin
+            </a>
+            <span class="navbar-text ms-auto text-light">
+                <i class="fas fa-plus-circle me-2"></i>Add New Lot
+            </span>
+        </div>
+    </nav>
+
+    <div class="container mt-4 fade-in">
+        <div class="page-header">
+            <h1 class="page-title">
+                <i class="fas fa-building me-3"></i>Add Parking Lot
+            </h1>
+            <p class="page-subtitle">Create a new parking facility and configure its details</p>
+        </div>
+
+        <div class="form-steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-text">Basic Information</div>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-text">Location Details</div>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-text">Pricing & Capacity</div>
+            </div>
+        </div>
+
+        <form method="POST" class="form-container" id="addLotForm">
+            <!-- Basic Information Section -->
+            <div class="form-section">
+                <h3 class="section-title">
+                    <i class="fas fa-info-circle"></i>
+                    Basic Information
+                </h3>
+                
+                <div class="mb-4">
+                    <label for="name" class="form-label required">
+                        <i class="fas fa-building"></i>
+                        Lot Name
+                    </label>
+                    <input type="text" class="form-control" name="name" id="name" required maxlength="100" 
+                           placeholder="Enter parking lot name (e.g., City Center Mall Parking)">
+                    <div class="field-help">Choose a descriptive name that helps users identify the location</div>
+                    <div class="validation-feedback" id="nameError">Please enter a valid lot name</div>
+                </div>
+            </div>
+
+            <!-- Location Details Section -->
+            <div class="form-section">
+                <h3 class="section-title">
+                    <i class="fas fa-map-marker-alt"></i>
+                    Location Details
+                </h3>
+                
+                <div class="row">
+                    <div class="col-md-8 mb-4">
+                        <label for="address" class="form-label">
+                            <i class="fas fa-home"></i>
+                            Address
+                        </label>
+                        <input type="text" class="form-control" name="address" id="address" maxlength="200" 
+                               placeholder="Enter complete address (e.g., 123 Main Street, Downtown)">
+                        <div class="field-help">Provide the full street address for easy navigation</div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <label for="pincode" class="form-label">
+                            <i class="fas fa-mail-bulk"></i>
+                            Pincode
+                        </label>
+                        <input type="text" class="form-control" name="pincode" id="pincode" pattern="\d{6}" maxlength="6" 
+                               placeholder="6-digit pincode">
+                        <div class="field-help">Enter 6-digit postal code</div>
+                        <div class="validation-feedback" id="pincodeError">Please enter a valid 6-digit pincode</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pricing & Capacity Section -->
+            <div class="form-section">
+                <h3 class="section-title">
+                    <i class="fas fa-cog"></i>
+                    Pricing & Capacity
+                </h3>
+                
+                <div class="row">
+                    <div class="col-md-6 mb-4">
+                        <label for="price" class="form-label required">
+                            <i class="fas fa-rupee-sign"></i>
+                            Price per Hour
+                        </label>
+                        <div class="input-group">
+                            <span class="input-group-text">₹</span>
+                            <input type="number" class="form-control" name="price" id="price" required min="0" step="0.01" 
+                                   placeholder="0.00">
+                        </div>
+                        <div class="field-help">Set the hourly parking rate in rupees</div>
+                        <div class="validation-feedback" id="priceError">Please enter a valid price</div>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <label for="total_spots" class="form-label required">
+                            <i class="fas fa-car"></i>
+                            Total Parking Spots
+                        </label>
+                        <input type="number" class="form-control" name="total_spots" id="total_spots" required min="1" 
+                               placeholder="Number of spots">
+                        <div class="field-help">Total number of parking spaces available</div>
+                        <div class="validation-feedback" id="spotsError">Please enter a valid number of spots</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Preview Section -->
+            <div class="preview-card" id="previewCard" style="display: none;">
+                <div class="preview-title">
+                    <i class="fas fa-eye"></i>
+                    Parking Lot Preview
+                </div>
+                <div class="preview-item">
+                    <span class="preview-label">Lot Name:</span>
+                    <span class="preview-value" id="previewName">-</span>
+                </div>
+                <div class="preview-item">
+                    <span class="preview-label">Address:</span>
+                    <span class="preview-value" id="previewAddress">-</span>
+                </div>
+                <div class="preview-item">
+                    <span class="preview-label">Pincode:</span>
+                    <span class="preview-value" id="previewPincode">-</span>
+                </div>
+                <div class="preview-item">
+                    <span class="preview-label">Hourly Rate:</span>
+                    <span class="preview-value" id="previewPrice">-</span>
+                </div>
+                <div class="preview-item">
+                    <span class="preview-label">Total Spots:</span>
+                    <span class="preview-value" id="previewSpots">-</span>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-between gap-3 mt-4">
+                <button type="submit" class="btn btn-custom-success flex-fill">
+                    <i class="fas fa-check-circle me-2"></i>Create Parking Lot
+                </button>
+                <a href="/dashboard/admin" class="btn btn-custom-secondary flex-fill">
+                    <i class="fas fa-times me-2"></i>Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Form validation and preview functionality
+        const form = document.getElementById('addLotForm');
+        const inputs = ['name', 'address', 'pincode', 'price', 'total_spots'];
+        const previewCard = document.getElementById('previewCard');
+
+        // Update preview in real-time
+        inputs.forEach(inputId => {
+            const input = document.getElementById(inputId);
+            input.addEventListener('input', updatePreview);
+        });
+
+        function updatePreview() {
+            const name = document.getElementById('name').value;
+            const address = document.getElementById('address').value;
+            const pincode = document.getElementById('pincode').value;
+            const price = document.getElementById('price').value;
+            const spots = document.getElementById('total_spots').value;
+
+            // Show preview if any field has value
+            if (name || address || pincode || price || spots) {
+                previewCard.style.display = 'block';
+                previewCard.style.animation = 'fadeIn 0.5s ease-in';
+                
+                document.getElementById('previewName').textContent = name || '-';
+                document.getElementById('previewAddress').textContent = address || '-';
+                document.getElementById('previewPincode').textContent = pincode || '-';
+                document.getElementById('previewPrice').textContent = price ? `₹${price} per hour` : '-';
+                document.getElementById('previewSpots').textContent = spots || '-';
+            } else {
+                previewCard.style.display = 'none';
+            }
+        }
+
+        // Form validation
+        form.addEventListener('submit', function(e) {
+            let isValid = true;
+            
+            // Validate name
+            const name = document.getElementById('name');
+            if (!name.value.trim()) {
+                showError('name', 'nameError', 'Lot name is required');
+                isValid = false;
+            } else {
+                clearError('name', 'nameError');
+            }
+            
+            // Validate pincode
+            const pincode = document.getElementById('pincode');
+            if (pincode.value && !/^\d{6}$/.test(pincode.value)) {
+                showError('pincode', 'pincodeError', 'Please enter a valid 6-digit pincode');
+                isValid = false;
+            } else {
+                clearError('pincode', 'pincodeError');
+            }
+            
+            // Validate price
+            const price = document.getElementById('price');
+            if (!price.value || parseFloat(price.value) < 0) {
+                showError('price', 'priceError', 'Please enter a valid price');
+                isValid = false;
+            } else {
+                clearError('price', 'priceError');
+            }
+            
+            // Validate spots
+            const spots = document.getElementById('total_spots');
+            if (!spots.value || parseInt(spots.value) < 1) {
+                showError('total_spots', 'spotsError', 'Please enter at least 1 parking spot');
+                isValid = false;
+            } else {
+                clearError('total_spots', 'spotsError');
+            }
+            
+            if (!isValid) {
+                e.preventDefault();
+            }
+        });
+
+        function showError(inputId, errorId, message) {
+            const input = document.getElementById(inputId);
+            const error = document.getElementById(errorId);
+            input.classList.add('is-invalid');
+            error.textContent = message;
+            error.style.display = 'block';
+        }
+
+        function clearError(inputId, errorId) {
+            const input = document.getElementById(inputId);
+            const error = document.getElementById(errorId);
+            input.classList.remove('is-invalid');
+            error.style.display = 'none';
+        }
+
+        // Auto-format pincode input
+        document.getElementById('pincode').addEventListener('input', function(e) {
+            this.value = this.value.replace(/\D/g, '').substring(0, 6);
+        });
+
+        // Auto-format price input
+        document.getElementById('price').addEventListener('input', function(e) {
+            if (this.value < 0) this.value = 0;
+        });
+
+        // Auto-format spots input
+        document.getElementById('total_spots').addEventListener('input', function(e) {
+            if (this.value < 1) this.value = 1;
+        });
+    </script>
+</body>
+
+</html>

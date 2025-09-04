@@ -1,0 +1,48 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environment
+venv/
+ENV/
+env/
+.venv/
+
+# Flask instance folder (used for config, uploads, etc.)
+instance/
+
+# VS Code settings
+.vscode/
+
+# Python specific
+*.log
+*.pot
+*.pyc
+*.pyo
+*.pyd
+
+# SQLite database files
+*.db
+*.sqlite3
+
+# Coverage reports
+htmlcov/
+.tox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+
+# Testing
+.pytest_cache/
+
+# Ignore environment variable files
+.env
+.env.*
+
+# Mac OS
+.DS_Store

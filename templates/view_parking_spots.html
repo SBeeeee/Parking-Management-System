@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <title>View Spots – {{ lot.name }}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 50px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        h2 {
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+            margin-bottom: 30px;
+        }
+
+        .table-custom {
+            background: rgba(255, 255, 255, 0.95);
+            color: #212529;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .table-custom th {
+            background: rgba(23, 162, 184, 0.8);
+            color: white;
+            text-align: center;
+            padding: 15px;
+            font-weight: 600;
+        }
+
+        .table-custom td {
+            text-align: center;
+            padding: 12px 15px;
+            vertical-align: middle;
+        }
+
+        .table-custom tbody tr:hover {
+            background-color: rgba(0, 0, 0, 0.05);
+        }
+
+        .btn-custom {
+            background-color: #6c757d;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 20px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .btn-custom:hover {
+            background-color: #545b62;
+            transform: translateY(-2px);
+            color: white;
+        }
+
+        .badge-success {
+            background-color: #28a745;
+            padding: 8px 12px;
+            font-size: 0.8rem;
+        }
+
+        .badge-danger {
+            background-color: #dc3545;
+            padding: 8px 12px;
+            font-size: 0.8rem;
+        }
+
+        .vehicle-info {
+            font-size: 0.9rem;
+            line-height: 1.3;
+        }
+
+        .vehicle-number {
+            font-weight: bold;
+            color: #007bff;
+        }
+
+        .vehicle-model {
+            color: #6c757d;
+            font-style: italic;
+        }
+
+        .user-info {
+            font-size: 0.9rem;
+            color: #495057;
+            font-weight: 500;
+        }
+
+        .no-data {
+            color: #6c757d;
+            font-style: italic;
+        }
+
+        .lot-header {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .lot-details {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .lot-info {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .lot-stat {
+            text-align: center;
+        }
+
+        .lot-stat-number {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #28a745;
+        }
+
+        .lot-stat-label {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        @media (max-width: 768px) {
+            .table-responsive {
+                font-size: 0.8rem;
+            }
+            
+            .vehicle-info, .user-info {
+                font-size: 0.7rem;
+            }
+            
+            .lot-details {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="lot-header">
+        <div class="lot-details">
+            <div>
+                <h2 class="mb-2"><i class="fas fa-car me-2"></i>Parking Spots in <strong>{{ lot.name }}</strong></h2>
+                <p class="mb-0 text-light opacity-75">
+                    <i class="fas fa-map-marker-alt me-1"></i>{{ lot.address }}, {{ lot.pincode }}
+                </p>
+            </div>
+            <div class="lot-info">
+                <div class="lot-stat">
+                    <div class="lot-stat-number">{{ lot.total_spots }}</div>
+                    <div class="lot-stat-label">Total Spots</div>
+                </div>
+                <div class="lot-stat">
+                    <div class="lot-stat-number">
+                        {% set available_count = lot.spots | selectattr("status", "equalto", "A") | list | length %}
+                        {{ available_count }}
+                    </div>
+                    <div class="lot-stat-label">Available</div>
+                </div>
+                <div class="lot-stat">
+                    <div class="lot-stat-number">
+                        {% set occupied_count = lot.spots | selectattr("status", "equalto", "O") | list | length %}
+                        {{ occupied_count }}
+                    </div>
+                    <div class="lot-stat-label">Occupied</div>
+                </div>
+                <div class="lot-stat">
+                    <div class="lot-stat-number">₹{{ lot.price }}</div>
+                    <div class="lot-stat-label">Per Hour</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% if lot.spots %}
+    <div class="table-responsive">
+        <table class="table table-custom table-hover">
+            <thead>
+            <tr>
+                <th><i class="fas fa-hashtag me-1"></i>Spot ID</th>
+                <th><i class="fas fa-info-circle me-1"></i>Status</th>
+                <th><i class="fas fa-user me-1"></i>User</th>
+                <th><i class="fas fa-car me-1"></i>Vehicle Details</th>
+                <th><i class="fas fa-clock me-1"></i>Parked Since</th>
+                <th><i class="fas fa-rupee-sign me-1"></i>Current Cost</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for spot in lot.spots %}
+            <tr>
+                <td><strong>{{ spot.id }}</strong></td>
+                <td>
+                    {% if spot.status == 'A' %}
+                        <span class="badge badge-success">
+                            <i class="fas fa-check-circle me-1"></i>Available
+                        </span>
+                    {% else %}
+                        <span class="badge badge-danger">
+                            <i class="fas fa-times-circle me-1"></i>Occupied
+                        </span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if spot.status == 'O' %}
+                        {% for reservation in spot.reservations %}
+                            {% if not reservation.end_time %}
+                                <div class="user-info">
+                                    <i class="fas fa-user me-1"></i>{{ reservation.user.username }}
+                                </div>
+                            {% endif %}
+                        {% endfor %}
+                    {% else %}
+                        <span class="no-data">—</span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if spot.status == 'O' %}
+                        {% for reservation in spot.reservations %}
+                            {% if not reservation.end_time %}
+                                <div class="vehicle-info">
+                                    {% if reservation.vehicle_number %}
+                                        <div class="vehicle-number">
+                                            <i class="fas fa-id-card me-1"></i>{{ reservation.vehicle_number }}
+                                        </div>
+                                    {% endif %}
+                                    {% if reservation.vehicle_model %}
+                                        <div class="vehicle-model">
+                                            <i class="fas fa-car me-1"></i>{{ reservation.vehicle_model }}
+                                        </div>
+                                    {% endif %}
+                                    {% if not reservation.vehicle_number and not reservation.vehicle_model %}
+                                        <span class="no-data">No details provided</span>
+                                    {% endif %}
+                                </div>
+                            {% endif %}
+                        {% endfor %}
+                    {% else %}
+                        <span class="no-data">—</span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if spot.status == 'O' %}
+                        {% for reservation in spot.reservations %}
+                            {% if not reservation.end_time %}
+                                <div class="text-primary">
+                                    <i class="fas fa-calendar-alt me-1"></i>
+                                    {{ reservation.start_time.strftime('%Y-%m-%d') }}<br>
+                                    <i class="fas fa-clock me-1"></i>
+                                    {{ reservation.start_time.strftime('%H:%M') }}
+                                </div>
+                            {% endif %}
+                        {% endfor %}
+                    {% else %}
+                        <span class="no-data">—</span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if spot.status == 'O' %}
+                        {% for reservation in spot.reservations %}
+                            {% if not reservation.end_time %}
+                                {% if reservation.current_cost %}
+                                    <div class="text-success font-weight-bold">
+                                        <i class="fas fa-rupee-sign me-1"></i>₹{{ reservation.current_cost }}
+                                    </div>
+                                    <small class="text-muted">{{ reservation.hours_elapsed }}h elapsed</small>
+                                {% else %}
+                                    <span class="no-data">Calculating...</span>
+                                {% endif %}
+                            {% endif %}
+                        {% endfor %}
+                    {% else %}
+                        <span class="no-data">—</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+        <div class="alert alert-info">
+            <i class="fas fa-info-circle me-2"></i>No spots found for this lot.
+        </div>
+    {% endif %}
+    
+    <div class="mt-4">
+        <a href="/dashboard/admin" class="btn btn-custom">
+            <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+        </a>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
